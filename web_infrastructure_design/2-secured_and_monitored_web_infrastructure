@@ -1,1 +1,22 @@
-﻿Secured and monitored web infrastructure for www.foobar.com\n\nDiagram: ./2-secured_and_monitored_web_infrastructure.png
+﻿Secured and monitored web infrastructure for www.foobar.com
+
+Diagram: ./2-secured_and_monitored_web_infrastructure.png
+
+Additions:
+- 3 firewalls: perimeter, between LB and app tier, between app and DB.
+- SSL/TLS certificate: Serve HTTPS for www.foobar.com.
+- 3 monitoring clients: On LB, each app server (e.g., Sumo Logic/Datadog agent).
+
+Why each element:
+- Firewalls: Restrict inbound/outbound ports, enforce least privilege between tiers.
+- HTTPS: Encrypts traffic, integrity + confidentiality, protects credentials/cookies.
+- Monitoring: Collect metrics, logs, alerts for availability and performance.
+
+Monitoring details:
+- Agents collect system/app metrics (CPU, memory, disk, network), logs, and HTTP checks; forward to SaaS.
+- To monitor web server QPS: Enable Nginx status/metrics or logs, scrape via agent/exporter, build dashboard/alerts.
+
+Issues to note:
+- SSL termination only at LB: Traffic LB->app is plaintext unless re-encrypted (mTLS or TLS re-encrypt).
+- Single writable MySQL primary: Write bottleneck/failure risk; consider multi-primary or sharding.
+- Identical all-in-one servers: Increases blast radius; prefer separated roles or least privileges.

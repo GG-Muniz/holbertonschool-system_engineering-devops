@@ -1,1 +1,29 @@
-﻿Distributed web infrastructure for www.foobar.com (3 servers + LB)\n\nDiagram: ./1-distributed_web_infrastructure.png
+﻿Distributed web infrastructure for www.foobar.com (3 servers + LB)
+
+Diagram: ./1-distributed_web_infrastructure.png
+
+Additions:
+- Load balancer: HAProxy in front of app tier.
+- Two app servers (Server A, Server B), each with:
+  - Nginx (web) + application server + app files
+- One database server: MySQL (with Primary-Replica capability)
+
+Why each element:
+- HAProxy: Distributes traffic across servers for availability and scale.
+- 2 servers: Removes single-point-of-failure at app tier, enables rolling deploys.
+- MySQL replication: Improves read scalability and resilience.
+
+LB algorithm and mode:
+- Algorithm example: Round-robin (cycles through backends evenly).
+- Mode: Active-Active across app servers (both receive traffic).
+  - Active-Active: Multiple nodes serve traffic simultaneously.
+  - Active-Passive: One active, others on standby for failover.
+
+DB primary-replica:
+- Writes go to Primary; changes replicate to Replica(s).
+- Application impact: Writes to Primary; reads may come from Replicas (eventual consistency).
+
+Issues in this design:
+- SPOF: Load balancer, primary DB.
+- Security: No firewall, no HTTPS termination.
+- Observability: No monitoring implemented.

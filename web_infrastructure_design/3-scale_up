@@ -1,1 +1,21 @@
-﻿Scale up: split components and LB clustering\n\nDiagram: ./3-scale_up.png
+﻿Scale up: split components and LB clustering
+
+Diagram: ./3-scale_up.png
+
+Additions:
+- 1 new server added.
+- HAProxy cluster: Add a second HAProxy and configure VRRP/keepalived or cloud LB to remove LB SPOF.
+- Split roles onto dedicated servers:
+  - Web servers: Nginx only.
+  - App servers: Application server + code.
+  - DB servers: MySQL primary-replica.
+
+Why each element:
+- Extra server: Provides capacity for splitting roles and redundancy.
+- LB cluster: Eliminates load balancer SPOF; seamless failover.
+- Split components: Isolation, least privilege, independent scaling (scale web/app horizontally, DB separately).
+
+Notes:
+- Use health checks and draining for zero-downtime deploys.
+- Consider read/write split in app for DB, plus connection pools.
+- Add config management/IaC to keep nodes consistent.
