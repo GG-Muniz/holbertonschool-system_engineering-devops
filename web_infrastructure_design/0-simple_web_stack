@@ -1,1 +1,33 @@
-﻿Simple web stack for www.foobar.com (single server)\n\nDiagram: <INSERT_PUBLIC_LINK_TO_YOUR_WHITEBOARD_SCREENSHOT>\n\nComponents:\n- Domain: foobar.com with DNS record: www -> 8.8.8.8 (A/ALIAS)\n- One server (IP 8.8.8.8)\n  - Web server: Nginx\n  - Application server: e.g., Gunicorn/uwsgi/Node PM2/etc.\n  - Application code: site/app files\n  - Database: MySQL\n\nFlow (user -> site):\n1) User types https://www.foobar.com\n2) DNS resolves www.foobar.com to 8.8.8.8\n3) User's browser connects to the server over TCP (HTTP/HTTPS).\n4) Nginx receives request and forwards dynamic requests to the app server.\n5) App server executes code, reads/writes data in MySQL, returns response to Nginx.\n6) Nginx returns response to the user.\n\nExplanations:\n- What is a server: A computer/system providing services to clients over a network.\n- Role of the domain name: Human-readable address mapping to the server's IP.\n- www DNS record type: Typically an A record (IPv4) pointing to 8.8.8.8.\n- Role of the web server (Nginx): Terminate HTTP(S), serve static files, reverse-proxy to app.\n- Role of the application server: Run application code and generate dynamic responses.\n- Role of the database (MySQL): Persist application data with ACID properties.\n- Protocol used between server and user: TCP with HTTP/HTTPS on top.\n\nIssues:\n- SPOF: Single server failure brings site down.\n- Downtime for maintenance: Restarting web/app causes outage.\n- No horizontal scalability: One machine can't handle large traffic.
+﻿Simple web stack for www.foobar.com (single server)
+
+Diagram: ./0-simple_web_stack.png
+
+Components:
+- Domain: foobar.com with DNS record: www -> 8.8.8.8 (A/ALIAS)
+- One server (IP 8.8.8.8)
+  - Web server: Nginx
+  - Application server: e.g., Gunicorn/uwsgi/Node PM2/etc.
+  - Application code: site/app files
+  - Database: MySQL
+
+Flow (user -> site):
+1) User types https://www.foobar.com
+2) DNS resolves www.foobar.com to 8.8.8.8
+3) User's browser connects to the server over TCP (HTTP/HTTPS).
+4) Nginx receives request and forwards dynamic requests to the app server.
+5) App server executes code, reads/writes data in MySQL, returns response to Nginx.
+6) Nginx returns response to the user.
+
+Explanations:
+- What is a server: A computer/system providing services to clients over a network.
+- Role of the domain name: Human-readable address mapping to the server's IP.
+- www DNS record type: Typically an A record (IPv4) pointing to 8.8.8.8.
+- Role of the web server (Nginx): Terminate HTTP(S), serve static files, reverse-proxy to app.
+- Role of the application server: Run application code and generate dynamic responses.
+- Role of the database (MySQL): Persist application data with ACID properties.
+- Protocol used between server and user: TCP with HTTP/HTTPS on top.
+
+Issues:
+- SPOF: Single server failure brings site down.
+- Downtime for maintenance: Restarting web/app causes outage.
+- No horizontal scalability: One machine can't handle large traffic.
